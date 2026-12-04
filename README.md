@@ -27,3 +27,13 @@ Each card groups a broken target with its source pages, link text, and screensho
 | Interface and Excel reporting | Vanilla JavaScript, openpyxl |
 
 Developed by **Arda Bölükbaşı**. The application source is private.
+
+
+## Demo video
+
+Crow walkthrough · 1 min 20 sec
+
+
+
+https://github.com/user-attachments/assets/92d9e83f-c9ad-4e69-bf5e-70c7f3b6fdb4
+
