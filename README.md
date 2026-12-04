@@ -1,24 +1,29 @@
-# Crow
+<div align="center">
+  <img src="https://ardabolukbasi.com/portfolio/crow-mark.webp" width="88" alt="Crow logo" />
+  <h1>Crow</h1>
+  <p>Broken-link auditing and visual evidence for content-heavy websites.</p>
+</div>
 
-Crow is a web crawler and visual evidence platform for teams that maintain content-heavy websites. It helps reviewers find broken links, see where they appear, and track the fixes.
+## Evidence board
+
+![Crow evidence board showing broken-link findings and screenshots](https://ardabolukbasi.com/portfolio/crow-board.webp)
+
+Each card groups a broken target with its source pages, link text, and screenshot evidence. Reviewers can add notes and track fixes on the same board.
 
 ## How it works
 
-1. Start a scan from a sitemap, an RSS feed, or a list of URLs.
-2. Crow checks links and records HTTP outcomes such as 404 (Not Found), 410 (Gone), and 403 (Forbidden). Scan limits can be configured, and adaptive throttling slows requests when needed.
-3. Review findings on a visual board. Evidence cards bring together the source page, the affected link, and a screenshot when available. Reviewers can add notes and mark findings as fixed.
-4. Export findings to Excel for follow-up. Admin, operator, and viewer roles support team workflows, and the audit log records who made changes and when.
+1. **Start a scan.** Crawl internal links up to a set depth, import URLs from a sitemap or feed, or paste a URL list.
+2. **Check links.** Crow confirms 404 and 410 results, records access restrictions such as 403 separately, and applies fixed or adaptive request limits.
+3. **Review the evidence.** Open a card to see where the affected link appears, capture a new screenshot, or mark the finding as fixed.
+4. **Share the results.** Export findings to Excel. Admin, operator, and viewer roles support team workflows, and the audit log records who changed what and when.
 
 ## Architecture
 
-| Layer | Technology | Role |
-| --- | --- | --- |
-| API | Python, FastAPI | Scan management, reporting, and user workflows |
-| Scan workers | Python, aiohttp | Background scan jobs and concurrent HTTP checks |
-| Evidence capture | Playwright, Chromium | Browser-based capture and screenshots |
-| Data | PostgreSQL, SQLAlchemy | Scan results, review state, users, and audit records |
-| Interface | Vanilla JavaScript | Scan controls, findings, and the visual evidence board |
+| Layer | Technology |
+| --- | --- |
+| API and background workers | Python, FastAPI, asyncio, aiohttp |
+| Browser capture | Playwright, Chromium |
+| Persistence and job queue | PostgreSQL, SQLAlchemy |
+| Interface and Excel reporting | Vanilla JavaScript, openpyxl |
 
-## Author
-
-Developed by Arda Bölükbaşı. This repository is a portfolio overview. Crow's application source is private.
+Developed by **Arda Bölükbaşı**. The application source is private.
